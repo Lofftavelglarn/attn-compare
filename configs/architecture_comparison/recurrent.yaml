@@ -1,0 +1,24 @@
+hardware:
+  device: gpu
+  dtype: bfloat16
+  compile: false
+model:
+  name: lstm
+  n_embd: 128
+  dropout: 0.0
+task:
+  name: c5
+  params: {n_permutations: 72}
+  n_val: 1000
+optimizer:
+  name: adamw
+  learning_rate: 5.0e-4
+  lr_decay_iters: 45000
+train:
+  seed: 0
+  batch_size: 256
+  max_iters: 50000
+  eval_interval: 1000
+  eval_iters: 10
+  reproducible_val: true
+  early_stop_patience: 0

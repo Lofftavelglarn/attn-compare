@@ -1,0 +1,7 @@
+# Optional Linux/CUDA environment. Install with a matching CUDA toolkit and PyTorch.
+-r requirements.txt
+# TileLang 0.1.8 can fail to import with newer FFI versions allowed by Mamba.
+tilelang==0.1.8
+apache-tvm-ffi==0.1.7
+mamba-ssm @ git+https://github.com/state-spaces/mamba.git@e9594ce1c732d97440f0332fdc43170a2294dbfa
+quack-kernels==0.6.5

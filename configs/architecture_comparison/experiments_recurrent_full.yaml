@@ -1,0 +1,34 @@
+# Main recurrent grid. Keep the legacy 24 rows in the same order for resume.
+experiments:
+  - {task: kv_retrieval, n_layer: 2, block_size: 512, params: {input_seq_len: 512, num_kv_pairs: 64, vocab_size: 8192}}
+  - {task: ruler, n_layer: 3, block_size: 512, params: {n_filler: [0, 33], n_vars: 128, num_chains: 8, num_hops: 4, v_card: 32}}
+  - {task: s5, n_layer: 4, block_size: 128, params: {n_permutations: 10}}
+  - {task: c5, n_layer: 2, block_size: 128, params: {n_permutations: 72}}
+  - {task: state_based_recall, n_layer: 2, block_size: 128, params: {max_bits: 32, n_bits: 16, n_swaps: 3}}
+  - {task: maze, n_layer: 2, block_size: 512, params: {grid_size: 8}}
+  - {task: kv_retrieval, n_layer: 1, block_size: 512, params: {input_seq_len: 512, num_kv_pairs: 64, vocab_size: 8192}}
+  - {task: ruler, n_layer: 2, block_size: 512, params: {n_filler: [0, 33], n_vars: 128, num_chains: 8, num_hops: 4, v_card: 32}}
+  - {task: s5, n_layer: 3, block_size: 128, params: {n_permutations: 10}}
+  - {task: c5, n_layer: 1, block_size: 128, params: {n_permutations: 72}}
+  - {task: state_based_recall, n_layer: 1, block_size: 128, params: {max_bits: 32, n_bits: 16, n_swaps: 3}}
+  - {task: maze, n_layer: 1, block_size: 512, params: {grid_size: 8}}
+  - {task: kv_retrieval, n_layer: 3, block_size: 512, params: {input_seq_len: 512, num_kv_pairs: 64, vocab_size: 8192}}
+  - {task: kv_retrieval, n_layer: 4, block_size: 512, params: {input_seq_len: 512, num_kv_pairs: 64, vocab_size: 8192}}
+  - {task: ruler, n_layer: 1, block_size: 512, params: {n_filler: [0, 33], n_vars: 128, num_chains: 8, num_hops: 4, v_card: 32}}
+  - {task: ruler, n_layer: 4, block_size: 512, params: {n_filler: [0, 33], n_vars: 128, num_chains: 8, num_hops: 4, v_card: 32}}
+  - {task: s5, n_layer: 1, block_size: 128, params: {n_permutations: 10}}
+  - {task: s5, n_layer: 2, block_size: 128, params: {n_permutations: 10}}
+  - {task: c5, n_layer: 3, block_size: 128, params: {n_permutations: 72}}
+  - {task: c5, n_layer: 4, block_size: 128, params: {n_permutations: 72}}
+  - {task: state_based_recall, n_layer: 3, block_size: 128, params: {max_bits: 32, n_bits: 16, n_swaps: 3}}
+  - {task: state_based_recall, n_layer: 4, block_size: 128, params: {max_bits: 32, n_bits: 16, n_swaps: 3}}
+  - {task: maze, n_layer: 3, block_size: 512, params: {grid_size: 8}}
+  - {task: maze, n_layer: 4, block_size: 512, params: {grid_size: 8}}
+  - {task: sorting, n_layer: 1, block_size: 256, params: &sorting {alphabet: "0123456789abcdefghijklmnopqrstuvwxyz", descending: false, duplicates: true, item_len: [4, 8], n_items: [4, 8]}}
+  - {task: sorting, n_layer: 2, block_size: 256, params: *sorting}
+  - {task: sorting, n_layer: 3, block_size: 256, params: *sorting}
+  - {task: sorting, n_layer: 4, block_size: 256, params: *sorting}
+  - {task: selective_count, n_layer: 1, block_size: 512, params: &selective_count {count_ratio: 10, max_count: null, n_symbols: 16, seq_len: null}}
+  - {task: selective_count, n_layer: 2, block_size: 512, params: *selective_count}
+  - {task: selective_count, n_layer: 3, block_size: 512, params: *selective_count}
+  - {task: selective_count, n_layer: 4, block_size: 512, params: *selective_count}

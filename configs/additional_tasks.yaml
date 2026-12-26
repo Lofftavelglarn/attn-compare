@@ -1,0 +1,135 @@
+33:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 40
+    - 73
+    n_vars: 128
+    num_chains: 2
+    num_hops: 4
+    v_card: 32
+34:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 60
+    - 93
+    n_vars: 128
+    num_chains: 1
+    num_hops: 4
+    v_card: 32
+35:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 20
+    - 53
+    n_vars: 128
+    num_chains: 3
+    num_hops: 4
+    v_card: 32
+36:
+  task: selective_count
+  n_layer: 2
+  block_size: 128
+  params:
+    n_symbols: 64
+    seq_len: 128
+37:
+  task: selective_count
+  n_layer: 2
+  block_size: 128
+  params:
+    n_symbols: 8
+    seq_len: 128
+38:
+  task: kv_retrieval
+  n_layer: 3
+  block_size: 512
+  params:
+    input_seq_len: 512
+    num_kv_pairs: 8
+    vocab_size: 8192
+39:
+  task: kv_retrieval
+  n_layer: 3
+  block_size: 512
+  params:
+    input_seq_len: 512
+    num_kv_pairs: 32
+    vocab_size: 8192
+40:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 0
+    - 33
+    n_vars: 128
+    num_chains: 1
+    num_hops: 4
+    v_card: 32
+41:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 0
+    - 33
+    n_vars: 128
+    num_chains: 4
+    num_hops: 4
+    v_card: 32
+42:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 0
+    - 33
+    n_vars: 128
+    num_chains: 16
+    num_hops: 4
+    v_card: 32
+43:
+  task: ruler
+  n_layer: 2
+  block_size: 512
+  params:
+    n_filler:
+    - 40
+    - 73
+    n_vars: 128
+    num_chains: 2
+    num_hops: 4
+    v_card: 32
+    assignment_layout: grouped_target
+44:
+  task: selective_count
+  n_layer: 2
+  block_size: 128
+  params:
+    n_symbols: 64
+    seq_len: 128
+    target_count_range:
+    - 1
+    - 6
+45:
+  task: selective_count
+  n_layer: 2
+  block_size: 128
+  params:
+    n_symbols: 8
+    seq_len: 128
+    target_count_range:
+    - 1
+    - 6

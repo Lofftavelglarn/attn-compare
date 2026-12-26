@@ -1,0 +1,32 @@
+hardware:
+  device: gpu
+  dtype: bfloat16
+  compile: false
+paths:
+  run_dir: runs/recurrent-reference
+model:
+  name: lstm_reference
+  n_embd: 128
+  block_size: 128
+  bias: true
+  tie_weights: false
+  emb_std: 1.0
+  gate_bias: 1.0
+  dropout: 0.0
+task:
+  name: s5
+  params: {n_permutations: 10}
+  n_val: 1000
+optimizer:
+  name: adamw
+  learning_rate: 5.0e-4
+  lr_decay_iters: 45000
+train:
+  init: scratch
+  seed: 0
+  batch_size: 256
+  max_iters: 50000
+  eval_interval: 1000
+  eval_iters: 10
+  reproducible_val: true
+  early_stop_patience: 0

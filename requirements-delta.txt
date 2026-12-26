@@ -1,0 +1,6 @@
+# Optional CUDA dependencies for gdn_official, gdn2_official and kda_official.
+# GDN2 also needs the upstream source described in README.md.
+fla-core==0.5.2
+flash-linear-attention==0.5.2
+transformers==4.57.6
+einops==0.8.2
